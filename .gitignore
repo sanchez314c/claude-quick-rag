@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Build output
+dist/
+build/
+out/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Logs and temp
+*.log
+*.tmp
+.cache/
+
+# Testing
+coverage/
+
+# Project archives and legacy
+archive/
+legacy/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup.*

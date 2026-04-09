@@ -1,0 +1,53 @@
+# Example CLAUDE.md Snippet for ccquick-rag
+#
+# Add this section to your project's CLAUDE.md or to ~/.claude/CLAUDE.md
+# to teach Claude Code how to search your session knowledge base.
+#
+# Copy everything below the line:
+# ──────────────────────────────────────────────────────────────
+
+## Session Knowledge Base (ccquick-rag)
+
+You have access to past session data that may contain valuable context. This includes
+session memory summaries and full session exports stored under `~/.claude/projects/`.
+
+### When to Search Past Sessions
+Search past sessions proactively whenever prior context could help, including when:
+- Stuck on a problem you may have solved before
+- Encountering unexpected errors
+- Unsure how to proceed in an unfamiliar area
+- Working with code patterns you've used in other projects
+- Needing context from a previous conversation
+
+### How to Search
+
+**Session exports** (structured Markdown transcripts — added by ccquick-rag):
+```
+Grep with pattern="<search term>" path="~/.claude/projects/" glob="**/session-exports/*.md"
+```
+
+**Per-project session index** (table of all sessions for a project):
+```
+Read the INDEX.md file in any project's session-exports/ directory
+```
+
+**Global master index** (all sessions across all projects):
+```
+Read file_path="~/.claude/knowledge/master-index.md"
+```
+
+**Cross-project topic index** (find sessions by topic across projects):
+```
+Read file_path="~/.claude/knowledge/by-topic.md"
+```
+
+**Memory files** (persistent project notes):
+```
+Grep with pattern="<search term>" path="~/.claude/projects/" glob="**/memory/*.md"
+```
+
+### Search Tips
+- Search for error messages, file paths, function names, or keywords
+- Check the topic index first for broad discovery
+- Use project-specific searches when you know which project to look in
+- Truncate search results to stay within context limits
