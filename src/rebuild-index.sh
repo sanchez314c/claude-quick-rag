@@ -53,7 +53,7 @@ mkdir -p "$KNOWLEDGE_DIR"
             | sed 's/-/\//g' \
             | awk -F/ '{print $NF}')
 
-        SESSION_COUNT=$(tail -n +7 "$PROJECT_INDEX" 2>/dev/null | grep -c '|' || echo "0")
+        SESSION_COUNT=$(tail -n +7 "$PROJECT_INDEX" 2>/dev/null | grep -c '|' || true)
         TOTAL_SESSIONS=$((TOTAL_SESSIONS + SESSION_COUNT))
 
         echo "## ${PROJECT_NAME} (${SESSION_COUNT} sessions)"
